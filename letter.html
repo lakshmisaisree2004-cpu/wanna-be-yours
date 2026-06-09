@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Heart ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* CSS PART B WILL GO HERE */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+min-height:100vh;
+
+overflow-x:hidden;
+
+background:
+linear-gradient(
+135deg,
+#ff758c,
+#ff7eb3,
+#ff9a9e,
+#ffd1dc
+);
+
+position:relative;
+padding:30px;
+}
+
+/* Shiva Parvati Background */
+
+body::after{
+
+content:"";
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:
+url("shiva-parvati.png") no-repeat center center;
+
+background-size:cover;
+
+opacity:.22;
+
+z-index:-2;
+
+}
+
+/* Music Button */
+
+#musicBtn{
+
+position:fixed;
+
+top:20px;
+right:20px;
+
+z-index:999;
+
+padding:12px 20px;
+
+border:none;
+
+border-radius:30px;
+
+background:white;
+
+color:#ff4f81;
+
+font-weight:600;
+
+cursor:pointer;
+
+box-shadow:
+0 0 20px rgba(0,0,0,.15);
+
+transition:.3s;
+}
+
+#musicBtn:hover{
+
+transform:scale(1.08);
+}
+
+/* Letter Box */
+
+.letter-box{
+
+width:90%;
+max-width:900px;
+
+margin:60px auto;
+
+padding:40px;
+
+background:
+rgba(255,255,255,.18);
+
+backdrop-filter:
+blur(20px);
+
+border:
+1px solid rgba(255,255,255,.25);
+
+border-radius:30px;
+
+box-shadow:
+0 0 40px rgba(0,0,0,.15);
+
+position:relative;
+
+z-index:10;
+
+color:white;
+}
+
+/* Title */
+
+h1{
+
+text-align:center;
+
+font-size:42px;
+
+margin-bottom:30px;
+}
+
+/* Heart Beat */
+
+.heartbeat{
+
+display:inline-block;
+
+animation:
+heartBeat 1s infinite;
+}
+
+@keyframes heartBeat{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.25);
+}
+
+100%{
+transform:scale(1);
+}
+}
+
+/* Typewriter */
+
+#typed-text{
+
+font-size:19px;
+
+line-height:2;
+
+white-space:pre-wrap;
+
+min-height:300px;
+}
+
+/* Ending Section */
+
+.ending-message{
+
+margin-top:40px;
+
+text-align:center;
+
+font-size:20px;
+
+line-height:2;
+}
+
+.ending-message h3{
+
+margin-top:20px;
+
+font-size:30px;
+}
+
+/* Question Section */
+
+.question-section{
+
+margin-top:50px;
+
+text-align:center;
+}
+
+.question-section h2{
+
+font-size:32px;
+
+margin-bottom:25px;
+}
+
+/* Buttons */
+
+.buttons{
+
+display:flex;
+
+justify-content:center;
+
+gap:20px;
+
+flex-wrap:wrap;
+}
+
+#yesBtn{
+
+padding:14px 28px;
+
+border:none;
+
+border-radius:35px;
+
+font-size:18px;
+
+cursor:pointer;
+
+background:white;
+
+color:#ff4f81;
+
+font-weight:700;
+
+transition:.3s;
+}
+
+#yesBtn:hover{
+
+transform:scale(1.1);
+}
+
+#noBtn{
+
+padding:14px 28px;
+
+border:none;
+
+border-radius:35px;
+
+font-size:18px;
+
+cursor:pointer;
+
+background:#ff4f81;
+
+color:white;
+
+font-weight:700;
+
+position:relative;
+
+transition:.3s;
+}
+
+/* Cute Message */
+
+#cuteMessage{
+
+display:none;
+
+margin-top:25px;
+
+font-size:22px;
+
+font-weight:600;
+}
+
+/* Floating Items */
+
+.float-item{
+
+position:fixed;
+
+bottom:-100px;
+
+pointer-events:none;
+
+z-index:1;
+
+animation:
+floatUp linear forwards;
+}
+
+@keyframes floatUp{
+
+from{
+
+transform:
+translateY(0);
+
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+to{
+
+transform:
+translateY(-120vh);
+
+opacity:0;
+}
+}
+
+/* Sparkle Glow */
+
+.sparkle{
+
+filter:
+drop-shadow(
+0 0 12px white
+);
+}
+
+/* Rose Glow */
+
+.rose{
+
+filter:
+drop-shadow(
+0 0 8px pink
+);
+}
+
+/* Confetti Canvas */
+
+#confettiCanvas{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+pointer-events:none;
+
+z-index:999;
+}
+
+/* Floating Background Container */
+
+#floating-container{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+overflow:hidden;
+
+pointer-events:none;
+
+z-index:0;
+}
+
+/* Romantic Glow */
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+width:400px;
+height:400px;
+
+background:
+rgba(255,255,255,.15);
+
+border-radius:50%;
+
+filter:blur(80px);
+
+top:-100px;
+left:-100px;
+
+animation:
+glowMove 8s infinite alternate;
+}
+
+@keyframes glowMove{
+
+from{
+
+transform:
+translate(0,0);
+}
+
+to{
+
+transform:
+translate(250px,150px);
+}
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+h1{
+
+font-size:30px;
+}
+
+.question-section h2{
+
+font-size:24px;
+}
+
+#typed-text{
+
+font-size:17px;
+}
+
+.letter-box{
+
+padding:25px;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Floating Background Container -->
+
+<div id="floating-container"></div>
+
+<!-- Music Button -->
+
+<button id="musicBtn">
+
+🎵 Play Our Song
+
+</button>
+
+<!-- Audio -->
+
+<audio id="bgMusic" loop>
+
+<source src="wanna-be-yours.mpeg" type="audio/mpeg">
+
+</audio>
+
+<!-- Main Letter -->
+
+<div class="letter-box">
+
+<h1>
+
+My Heart
+
+<span class="heartbeat">❤️</span>
+
+</h1>
+
+<div id="typed-text"></div>
+
+<div class="ending-message">
+
+<p>
+
+If you'll place your hand in mine 🫴,
+
+<br><br>
+
+I promise to hold it with love,
+
+care for you,
+
+stand beside you,
+
+and cherish you until my very last breath.
+
+</p>
+
+<h3>
+
+Forever Yours ❤️
+
+</h3>
+
+</div>
+
+<div class="question-section">
+
+<h2>
+
+Will you accept me for all 7 lives? ❤️
+
+</h2>
+
+<div class="buttons">
+
+<button id="yesBtn">
+
+YES ❤️
+
+</button>
+
+<button id="noBtn">
+
+NO 😢
+
+</button>
+
+</div>
+
+<p id="cuteMessage">
+
+🥺 Aww... are you really trying to say no?
+
+</p>
+
+</div>
+
+</div>
+
+<!-- Confetti Canvas -->
+
+<canvas id="confettiCanvas"></canvas>
+
+<script>
+
+/* JS PART C WILL GO HERE */
+
+/* ==========================
+   TYPEWRITER LETTER
+========================== */
+
+const letterText = `
+
+Dear Kannamma ❤️
+            
+    Kanna nenu nitho matladali aninaa ga kaani emo matladalenu incase nenu emaina matladina nu ani abadhale chepthaav naaku
+kannamma, kanna adhi ninna amma valu kodur velaaru ga akkada naaku 2 types of homalu cheyaali anaaru anta kannamma ante okati job 
+radaniki navagrahanaga shanthi pooja inkokati pelli ki navagraha homam antaa inka naaku sambandhalu north and east side choodamanaru 
+anta ante e navagrahanaga pooja chesthe job vasthundhi anaaranta like ippudu oppurtunities unaa nene miss chesesukuntuna ga adhi e naga
+dhosham valla antaa so e homam chesthe kachinthanaga job vasthundhi ey oppurtunities miss avvavu anaaaru inkoti pelli ki kuda alaane marriage
+lo em problems undakunda antaa amma emo job vasthaane inka ilaa sambandhalu choodali thurpu, utharam dikkuna ante kodur rajampet atu side anindhi
+nenu naku first marriage rasunte choodhamle aninaa.
+
+nenu ninu okati adagali dhani kante mundhu niku okati chepali kannamma,  kanna nu nanu mosam chesthune vachaav e 7-8 years kannamma......
+nu niku nenante chaala ishtam chaala kaani nu eppudu nu ante ishtam ledu nu lekunaa nenu undagalanu antaav kaani adhi abadham nu nenu
+lekunda undalevu asallu niku thelsu adhi kaani ninu nu mosam chesukuntu nanu chesaav inni years kannamma.. naku thelsu niku nenante entha ishtamoo
+nenu ni dhagaraki vache prathi saari nu nanu choose choopu naku thelsu, na consent lekunda nanu eppudu touch kuda cheyavu, nu natho unattu ni ex'lu 
+evaritho levuu evarithono undalevu kudaa natho unattu nu inkokaritho kalavalevuu kudaa kaani nu nenu ekkada reou edhaina aiethe chaala badhapadathanu
+ani eppudu abadhame chepthu vachaav kannamma, nu nenu avvi cheyanu ivvi cheyanu ani chepinavi chesaav natho like naaku cook chesi petaav aa roju nenu eppatiki
+marchiponu kannamma, naku nachinavi ani gurthupettukuntav, nenu emaina anina nanu chaala easy ga forgive chesthaav, nakosam chaala marav thelsu naaku adhi adigithe 
+malli mundhulaa aiepothaav.... like naku prove cheseki nu nanu love cheyatlaa ani kaani kaadhu nu nanu nikana ekkuva love chesthunav ippudaina vopuko raa okasaari
+vaalu veelu emaina anukuntaru ani repu intlo chepina vopukokunte andharu nanu matalu antaarani nenu ekkada ekkuva badhapadatha ani ninu nu chedavadiga chesukoni nanu hurt
+chesthaav thelsu naaku mister mandapalli vijay kumar, thelsaa kanna niku gurthundho ledo nu chintu anna chandra anna nagamani leela siri reel chesaru dhaantlo nu mani ki 
+eye contact kuda ivvaledu naku entha proud ga unindho thelsaa nu na vijay ani chepeki nu entha loyal ga untaavo naatho... naku nammakam undhi nu nitho unde last 100 rupees kuda
+nenu adigithe nakosame karchu chesthaav ani inka monna recent ga jarigina issue shiva anna ki niku dhantlo nu nake priority ichaav nakosam anna tho alaa aiendhi kaani nu
+okasari kuda analedu ni valla idhantha aiendhi ani nu na kohinoor kannamma nu nanu chaala baga choosukuntav na kopam baristhaav nanu enthaga navvisthavo anthe sathaisthaav
+kuda kaani naku chaala ishtam the way u kiss it's just makes me melt for u kanna 
+
+nu nanu love chesthunaav chaala kaani nu monna nenu nalaaga undalekuna ni dhagara anaav ofcourse love ante nu nilaaga undatam kaadhu the best ga undatam mister nilaage dhaaniki
+sorry cheppu u didn't mean it ani,  nenem ninu balavantham pettatledu nenu choosina kadiki naku thelsina vijay natho una vijay ki difference chepthunaa naku thelsu nu nanu chaala
+love chesthunav ani nenu ninu chese dhanikana ekkuva nu adhi chepthe nenu chadavanu ani nu anukuntav kaani nu ala chepthe nenu enni cheyagalno thelsaa niku gundu boy.
+
+naku chaala respect isthaav nanu baga choosukuntav nenu ninu chaala baga choosukunta kannamma nu ni career start chesaav nenu start chesthuna na career manam kalisi oka manchi life 
+built chesukogalamu kanna.
+
+naku nu kaavali nenu ninu vodhili inkokaritho undalenu undanu na valla kaadhu nu kuda undalevu ninu nenu thappa evaru barinchalru thelsu niku kuda kannamma kadhaaa naku kaavali vijay 
+nu enni lifes unte anitlo nuve kaavali naaku, nuvem niku nachakunte natho undabadlaa baa niku nachithene undachu kaani please nijame cheppu ra abadhalu aadaku oka last time ra
+
+thelsaa niku nenu inkevarinaina marriage chesukunte nu undagalava ni valla kaadhu aalochinchuko nuve vaalu nanu ela choosukunataru poneey natho matladatam maneyagalava no way ni valla 
+kaadhu nu nenu lekunda undalevuuu naaku thelusu vijay kaani nu ani abadhalu aadatha unaaav roju e rojaina nijam cheppu vijay naaku please 
+
+balavantham em ledu kanna niku em anipisthe adhey cheppu ippudu kuda abadham chepaav ante ninu nu mosam chesukodame kaadhu nanu mosam chesina vadivi avvuthav malli anukunaa undanemo nitho
+aalochinchi nijam cheppu vijay. ippudendhuku niku sambandham vachinappudu kudhirinappudu choodham le anaku manam kalisi oka manchi life built chesukovali kanna appudu evaru vodhu anaru kanna
+manalni, nenu vodhalalenu ninu alaa ani ninu badhapettela nithone undanu niku kavali ante nenu ninu eppatiki vodhalanu na pranam poyinaa ledhu aninaa vodhalanu na valla kaadhu alaa ani ninu em
+ibandhi pettanu broo kaani naku nijam cheppu ra naku thelsu ra nenu anukunavi ani nijamey ani nu kaadhu anaku ra please 
+
+i want u and i need u until my very last breath, please say yes.... kanna naku nitho kalisi musili dhaani avaali ani undhi nitho kalisi boledu places tiragali nitho roju godava padali chaala 
+sathainchali ani undhi nakosam nu cook chesthe ni pakkane kurchoni niku baga aasha choopinchali ani undhi.
+
+nu lekapothe chachipothaa ani em blackmail cheyatlaa kanna kaani nu unte nenu naalaga untaa chaala happy ga untaa nitho nenu edhi anukuna cheyagaluguthaa nu na pakkana unte nakem kavali ante adhi
+cheyagalanu kannamma na best friend nu nenu nitho gossip cheyagalanu chaala santhosham ga untaa nitho unte and i hope nenu ninu anthe anandhaparusthaa ani kaadhu anaku nenu thattukolenu kannamma 
+kaani nu natho happy ga lekunte cheppu parleduu nu lekunte untaa edho anthe na laaga undalenu edhi cheyalenu nu encourage cheselaa evaru cheyaru nanu ni dhagara tine anthaa food intlo kuda tinanu
+emaina antaaru ani kaani ni dhagara full ga tintaa naku nachinattu untaa oka ammaiy ki intha kante em kaavali thanaki nachinattu undaniche vaadu elaa una preminchey vaadu anitikana oka best friend
+kaavali naku nu unaav vodhulukolenu ninu bava....
+
+inka ninna monna sathainchaa kadhaaa nenu alaa ma nanna tho godava padi aayana paina kopam vache prathi saari aa kopam poyeki ni nunchi attention korukuntunaa something expect chesthunaa thappey kaani 
+nenu thelsukunaa kadhaa kannamma i am sorry bava....
+
+nathone undipooo raaa edhaina thelisi theliyaka thappu chesina thelusukuntaa bava baga choosukunta ninu nathone undipoo na happiness nathone undanivvu bava.... anthe inkem ledu
+sudden ga endhuku adigaav ani adagaku chepaali anipinchindhi manam separate ga settle avvi avvudho ledhoo anukunekaina kalisi settle avvithe idharam binna success avvutham ga manaki nachinattu untaam ga
+ani..... edo hope anthee
+
+undipooo naathone baava.....
+
+
+aahhhh inkokati nenu korukunavi naku dhakkavu ippudu nu nathone undali ani naku undhi adhi niku chepthe nu naku dooram aiethaav ani matram anaku nenu puttindhey nikosam mama ninu vodhili vellanu bookampam 
+vachinaa, ninu antha prashantham ga ela undanisthaanu appudey no chance so sir nijam chepandii please, ninu chaala torture cheyaali bava chaala voorinchali appudappudey vellanu le kabatti nijame cheppu...
+
+devudiki kuda manam kalisi undaalani thelsaa niku enni sarlu godava padintam asallu nenu ninu love cheyadam nu nanu accept cheyadam anthaa fate adhey kaluputhundhi manalni but i just want to make sure 
+niku nenu kavali kadhaaa...??, niku natho undalani undhi kadhaaa...?? manam ekkuva edhaithe jaruguthadhi anukuntamo adhey jarugudhi andhuke chepthunaa nenu ekkada doorama avvutha anukune badhulu nanu 
+vodhili velladhu idhi naathone untundhi na pilla anukovachu ga appudu eppudu nithone untaa anukooo ra baguntundhi chaala.... inka sir e interest edho chaduvu paina pettu ani class peekaku
+chaduvukuntunaa bava dhanthone elaago practice laaga kuda untaadhi ani e letter my cutiee sweetiee bava...
+
+ninu 15 years nunchi love chesthunaa ra nu nanu oka 50 years love cheyalevaa nenu cheyagalanu babu nu chesthe baguntundhi.... nu chesthaav naku thelsuuu uuummmmmaahhhhhh.....
+
+oyyy mister ni prathi birthday ni pakkana undi celebrate cheyalani undhi oka chance ivvu oyy nu asallu upset avvavuuu ni prathi success failure ani nidhi anavi edhaina nu nathone ce;ebrate chesukovali 
+aniposthundhi, i just love u so much na ani insecurities ni dhagara i don't feel anything i am happy bird nitho unte.....
+
+nenu ninu badhapettunte i am sorry baava..... niku kavalsina ammaiy laaga nenu maradaniki ready vopika gaa inka ekkuva premaga assalu kopam lekunda...aahhh kashtam but kopam chaala thaginchukuntaa inka alakalu 
+antaava nu nanu buchagisthe naku chaala ishtam na lover boy appudey bayata padathadu nu chaala different infact i am blessed nu ni ex'lu evaritho levuu naku dorikavuu alaa ela vodhileyanu raa undipoooo naatho 
+kk naa na nammakam undhi na shivudu,krishnudu ninu naku dooram cheyaru ani nu nammu nenu okate anukunte avvadhu baava nu kuda anukovaali nenu niku kavali ani......   
+
+i love u enni saarlu chepinaa thakkuve......
+
+
+`;
+
+let index = 0;
+
+function typeWriter(){
+
+if(index < letterText.length){
+
+document
+.getElementById("typed-text")
+.innerHTML += letterText.charAt(index);
+
+index++;
+
+setTimeout(typeWriter,30);
+
+}
+
+}
+
+typeWriter();
+
+
+/* ==========================
+   MUSIC BUTTON
+========================== */
+
+const music =
+document.getElementById("bgMusic");
+
+const musicBtn =
+document.getElementById("musicBtn");
+
+musicBtn.addEventListener("click",()=>{
+
+if(music.paused){
+
+music.play();
+
+musicBtn.innerHTML =
+"⏸ Pause Music";
+
+}else{
+
+music.pause();
+
+musicBtn.innerHTML =
+"🎵 Play Our Song";
+
+}
+
+});
+
+
+/* ==========================
+   FLOATING ITEMS
+========================== */
+
+const floatingContainer =
+document.getElementById(
+"floating-container"
+);
+
+const items = [
+
+"❤️",
+"🥺",
+"😢",
+"💌",
+"🫴",
+"🌹",
+"✨"
+
+];
+
+function createFloatingItem(){
+
+const item =
+document.createElement("div");
+
+item.classList.add(
+"float-item"
+);
+
+const randomItem =
+items[
+Math.floor(
+Math.random() *
+items.length
+)
+];
+
+item.innerHTML =
+randomItem;
+
+item.style.left =
+Math.random()*100+"vw";
+
+item.style.fontSize =
+(20 + Math.random()*25)
++"px";
+
+item.style.animationDuration =
+(6 + Math.random()*6)
++"s";
+
+if(randomItem==="✨"){
+
+item.classList.add(
+"sparkle"
+);
+
+}
+
+if(randomItem==="🌹"){
+
+item.classList.add(
+"rose"
+);
+
+}
+
+floatingContainer
+.appendChild(item);
+
+setTimeout(()=>{
+
+item.remove();
+
+},12000);
+
+}
+
+setInterval(
+createFloatingItem,
+250
+);
+
+
+/* ==========================
+   NO BUTTON
+========================== */
+
+const noBtn =
+document.getElementById(
+"noBtn"
+);
+
+const cuteMessage =
+document.getElementById(
+"cuteMessage"
+);
+
+let attempts = 0;
+
+noBtn.addEventListener(
+"mouseover",
+()=>{
+
+if(attempts < 7){
+
+const x =
+Math.random()*300-150;
+
+const y =
+Math.random()*150-75;
+
+noBtn.style.transform =
+`translate(${x}px,${y}px)`;
+
+attempts++;
+
+}
+else{
+
+noBtn.style.transform =
+"translate(0,0)";
+
+cuteMessage.style.display =
+"block";
+
+cuteMessage.innerHTML =
+"🥺 Awww... are you really trying to say no? My heart worked so hard to reach yours ❤️";
+
+}
+
+}
+);
+
+
+/* ==========================
+   YES BUTTON
+========================== */
+
+const yesBtn =
+document.getElementById(
+"yesBtn"
+);
+
+yesBtn.addEventListener(
+"click",
+()=>{
+
+startConfetti();
+
+setTimeout(()=>{
+
+window.open(
+"ursforever.html",
+"_blank"
+);
+
+},2500);
+
+}
+);
+
+
+/* ==========================
+   CONFETTI
+========================== */
+
+const canvas =
+document.getElementById(
+"confettiCanvas"
+);
+
+const ctx =
+canvas.getContext("2d");
+
+canvas.width =
+window.innerWidth;
+
+canvas.height =
+window.innerHeight;
+
+let confetti = [];
+
+function createConfetti(){
+
+for(let i=0;i<150;i++){
+
+confetti.push({
+
+x:
+Math.random()*
+canvas.width,
+
+y:
+Math.random()*
+canvas.height,
+
+size:
+Math.random()*8+4,
+
+speed:
+Math.random()*3+2,
+
+color:
+`hsl(
+${Math.random()*360},
+100%,
+70%
+)`
+
+});
+
+}
+
+}
+
+function drawConfetti(){
+
+ctx.clearRect(
+0,
+0,
+canvas.width,
+canvas.height
+);
+
+confetti.forEach(c=>{
+
+ctx.fillStyle =
+c.color;
+
+ctx.fillRect(
+
+c.x,
+c.y,
+c.size,
+c.size
+
+);
+
+c.y += c.speed;
+
+if(c.y >
+canvas.height){
+
+c.y = -10;
+
+}
+
+});
+
+requestAnimationFrame(
+drawConfetti
+);
+
+}
+
+function startConfetti(){
+
+createConfetti();
+
+drawConfetti();
+
+}
+
+
+/* ==========================
+   RESIZE
+========================== */
+
+window.addEventListener(
+"resize",
+()=>{
+
+canvas.width =
+window.innerWidth;
+
+canvas.height =
+window.innerHeight;
+
+}
+);
+
+</script>
+
+</body>
+
+</html>

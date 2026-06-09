@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Open My Heart ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+
+height:100vh;
+overflow:hidden;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:
+linear-gradient(
+135deg,
+#ff758c,
+#ff7eb3,
+#ff9a9e,
+#ffd1dc
+);
+
+position:relative;
+}
+
+
+
+/* Radha Krishna Background */
+
+/* Eternal Love Background */
+
+body::after{
+
+content:"";
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:
+url("radha_krishna-2.png") no-repeat center center/cover;
+
+background-size:cover;
+
+background-position:center;
+
+background-repeat:no-repeat;
+
+opacity:.30;
+
+z-index:-2;
+
+}
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:
+rgba(0,0,0,.15);
+
+z-index:-1;
+
+}
+/* Sparkles */
+
+.sparkle{
+
+position:absolute;
+font-size:18px;
+
+animation:
+sparkleFloat 8s linear infinite;
+
+pointer-events:none;
+}
+
+@keyframes sparkleFloat{
+
+from{
+transform:
+translateY(100vh)
+rotate(0deg);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+to{
+transform:
+translateY(-120vh)
+rotate(360deg);
+opacity:0;
+}
+}
+
+/* Hearts */
+
+.heart{
+
+position:absolute;
+font-size:25px;
+
+animation:
+heartRain 10s linear infinite;
+
+pointer-events:none;
+}
+
+@keyframes heartRain{
+
+from{
+transform:
+translateY(100vh);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+to{
+transform:
+translateY(-120vh);
+opacity:0;
+}
+}
+
+/* Main Card */
+
+.card{
+
+width:420px;
+
+padding:35px;
+
+text-align:center;
+
+background:
+rgba(255,255,255,.15);
+
+backdrop-filter:
+blur(18px);
+
+border:
+1px solid rgba(255,255,255,.3);
+
+border-radius:30px;
+
+box-shadow:
+0 0 35px rgba(0,0,0,.15);
+
+z-index:10;
+
+animation:
+floatCard 3s ease-in-out infinite;
+}
+
+@keyframes floatCard{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-12px);
+}
+}
+
+/* Envelope */
+
+.envelope{
+
+font-size:90px;
+
+cursor:pointer;
+
+transition:.4s;
+
+animation:
+pulseEnvelope 1.5s infinite;
+}
+
+@keyframes pulseEnvelope{
+
+50%{
+transform:scale(1.1);
+}
+}
+
+.envelope.open{
+
+transform:
+rotateX(180deg)
+scale(1.15);
+}
+
+h1{
+
+color:white;
+margin-top:10px;
+margin-bottom:15px;
+}
+
+.message{
+
+color:white;
+
+line-height:1.8;
+
+margin-bottom:25px;
+}
+
+
+
+
+button{
+
+padding:14px 30px;
+
+border:none;
+
+border-radius:30px;
+
+cursor:pointer;
+
+font-size:18px;
+
+font-weight:bold;
+
+background:white;
+
+color:#ff4f81;
+
+transition:.3s;
+}
+
+button:hover{
+
+transform:scale(1.08);
+}
+
+/* Opening Glow */
+
+.glow{
+
+position:absolute;
+
+width:300px;
+height:300px;
+
+border-radius:50%;
+
+background:
+rgba(255,255,255,.15);
+
+filter:blur(70px);
+
+animation:
+glowMove 8s infinite alternate;
+}
+
+@keyframes glowMove{
+
+from{
+transform:
+translate(-100px,-50px);
+}
+
+to{
+transform:
+translate(100px,50px);
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<div class="card">
+
+<div
+class="envelope"
+id="envelope">
+💌
+</div>
+
+<h1>
+Open This To Know My Heart ❤️
+</h1>
+
+<div class="message">
+
+Because some feelings are too deep to be spoken...
+
+<br><br>
+
+and some promises are too precious to be kept silent.
+
+</div>
+
+
+
+<button onclick="openLetter()">
+
+Open My Heart ❤️
+
+</button>
+
+</div>
+
+<script>
+
+/* Sparkles */
+
+setInterval(()=>{
+
+let sparkle=
+document.createElement("div");
+
+sparkle.className=
+"sparkle";
+
+sparkle.innerHTML="✨";
+
+sparkle.style.left=
+Math.random()*100+"vw";
+
+sparkle.style.fontSize=
+(15+Math.random()*15)+"px";
+
+document.body.appendChild(sparkle);
+
+setTimeout(()=>{
+
+sparkle.remove();
+
+},8000);
+
+},250);
+
+/* Heart Rain */
+
+setInterval(()=>{
+
+let heart=
+document.createElement("div");
+
+heart.className=
+"heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=
+Math.random()*100+"vw";
+
+heart.style.fontSize=
+(20+Math.random()*25)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},10000);
+
+},400);
+
+/* Envelope Open */
+
+function openLetter(){
+
+let envelope=
+document.getElementById("envelope");
+
+envelope.classList.add("open");
+
+setTimeout(()=>{
+
+window.location.href=
+"letter.html";
+
+},1000);
+}
+
+</script>
+
+</body>
+
+</html>

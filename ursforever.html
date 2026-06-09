@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Forever Yours ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+min-height:100vh;
+
+overflow-y:auto;
+overflow-x:hidden;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:
+linear-gradient(
+135deg,
+#ff758c,
+#ff7eb3,
+#ff9a9e,
+#ffd1dc
+);
+
+position:relative;
+
+color:white;
+}
+
+/* Sita Rama Background */
+
+body::after{
+
+content:"";
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:
+url("ram-sita.png") no-repeat center center;
+
+background-size:cover;
+
+opacity:.20;
+
+z-index:-2;
+
+}
+
+/* Glow */
+
+body::before{
+
+content:"";
+
+position:absolute;
+
+width:500px;
+height:500px;
+
+background:
+rgba(255,255,255,.15);
+
+border-radius:50%;
+
+filter:blur(90px);
+
+animation:
+glowMove 8s infinite alternate;
+}
+
+@keyframes glowMove{
+
+from{
+transform:
+translate(-100px,-100px);
+}
+
+to{
+transform:
+translate(150px,100px);
+}
+}
+
+/* Main Card */
+
+.container{
+
+position:relative;
+
+z-index:10;
+
+text-align:center;
+
+padding:40px;
+}
+
+.hugGif{
+
+width:220px;
+
+max-width:80%;
+
+display:block;
+
+margin:20px auto;
+
+border-radius:25px;
+
+animation:
+floatHug 3s ease-in-out infinite;
+
+box-shadow:
+0 0 35px rgba(255,255,255,.3);
+
+}
+
+@keyframes floatHug{
+
+50%{
+
+transform:
+translateY(-10px);
+
+}
+}
+
+/* Title */
+
+.title{
+
+font-size:60px;
+
+font-weight:700;
+
+animation:
+heartBeat 1.2s infinite;
+}
+
+@keyframes heartBeat{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.12);
+}
+
+100%{
+transform:scale(1);
+}
+}
+
+/* Hug */
+
+.hug{
+
+font-size:170px;
+
+margin:25px 0;
+
+animation:
+hugFloat 3s infinite;
+}
+
+@keyframes hugFloat{
+
+50%{
+transform:
+translateY(-15px);
+}
+}
+
+/* Message */
+
+.message{
+
+max-width:800px;
+
+font-size:24px;
+
+line-height:1.9;
+
+margin:auto;
+}
+
+/* Kiss */
+
+.kiss{
+
+position:absolute;
+
+left:50%;
+bottom:50px;
+
+top:auto;
+
+transform:
+translate(-50%,-50%);
+
+font-size:40px;
+
+animation:
+kissGrow 3s infinite;
+
+pointer-events:none;
+}
+
+@keyframes kissGrow{
+
+0%{
+
+transform:
+translate(-50%,-50%)
+scale(.2);
+
+opacity:0;
+}
+
+50%{
+
+opacity:1;
+}
+
+100%{
+
+transform:
+translate(-50%,-50%)
+scale(8);
+
+opacity:0;
+}
+}
+
+/* Floating Items */
+
+.float-item{
+
+position:absolute;
+
+bottom:-100px;
+
+pointer-events:none;
+
+animation:
+floatUp linear forwards;
+}
+
+@keyframes floatUp{
+
+from{
+
+transform:
+translateY(0);
+
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+to{
+
+transform:
+translateY(-120vh);
+
+opacity:0;
+}
+}
+
+.yesMessage{
+
+font-size:22px;
+
+margin:15px 0 25px;
+
+font-style:italic;
+
+animation:fadeLove 2s infinite alternate;
+
+}
+
+@keyframes fadeLove{
+
+from{
+opacity:.7;
+}
+
+to{
+opacity:1;
+}
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.title{
+
+font-size:38px;
+}
+
+.hug{
+
+font-size:110px;
+}
+
+.message{
+
+font-size:18px;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 class="title">
+I AM YOURS BABY ❤️
+</h1>
+
+<p class="yesMessage">
+You just made me the happiest person in the world 🥺❤️
+</p>
+
+<div class="hug-section">
+
+<img
+src="my-dudu-bubu.gif"
+class="hugGif"
+alt="Forever Hug">
+
+</div>
+
+<div class="message">
+
+Forever and ever...
+
+<br><br>
+
+Even if time changes...
+
+<br>
+
+Even if distance comes between us...
+
+<br>
+
+Even if the world changes...
+
+<br><br>
+
+My heart will always find its way back to you ❤️
+
+<br><br>
+
+And if you'll place your hand in mine 🫴
+
+I'll hold it with all my love
+
+until my very last breath ❤️
+
+</div>
+
+</div>
+
+<div class="kiss">
+
+💋
+
+</div>
+
+<script>
+
+/* Floating Effects */
+
+const emojis = [
+
+"❤️",
+"🥺",
+"💌",
+"🫴",
+"🌹",
+"✨"
+
+];
+
+function createFloating(){
+
+const item =
+document.createElement("div");
+
+item.classList.add(
+"float-item"
+);
+
+item.innerHTML =
+emojis[
+Math.floor(
+Math.random() *
+emojis.length
+)
+];
+
+item.style.left =
+Math.random()*100+"vw";
+
+item.style.fontSize =
+(20 + Math.random()*35)
++"px";
+
+item.style.animationDuration =
+(6 + Math.random()*5)
++"s";
+
+document.body.appendChild(
+item
+);
+
+setTimeout(()=>{
+
+item.remove();
+
+},12000);
+
+}
+
+setInterval(
+createFloating,
+220
+);
+
+/* Heart Rain */
+
+function createHeart(){
+
+const heart =
+document.createElement("div");
+
+heart.classList.add(
+"float-item"
+);
+
+heart.innerHTML="💖";
+
+heart.style.left=
+Math.random()*100+"vw";
+
+heart.style.fontSize=
+(25 + Math.random()*25)
++"px";
+
+heart.style.animationDuration=
+(7 + Math.random()*4)
++"s";
+
+document.body.appendChild(
+heart
+);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},12000);
+
+}
+
+setInterval(
+createHeart,
+400
+);
+
+</script>
+
+</body>
+
+</html>
